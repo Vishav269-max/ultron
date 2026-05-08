@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-black: #050505;
+  --color-cyber-gray: #121212;
+  --color-cyber-blue: #00f3ff;
+  --color-cyber-pink: #ff00ff;
+  --color-cyber-yellow: #f3ff00;
+  --color-cyber-green: #00ff41;
+
+  --color-background: var(--color-cyber-black);
+  --color-foreground: #e0e0e0;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-neon-pulse: neon-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes neon-pulse {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px var(--color-cyber-blue));
+    }
+    50% {
+      opacity: .8;
+      filter: drop-shadow(0 0 15px var(--color-cyber-blue));
+    }
+  }
+}
+
+:root {
+  --background: #050505;
+  --foreground: #e0e0e0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.neon-border-blue {
+  border: 1px solid var(--color-cyber-blue);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.neon-border-pink {
+  border: 1px solid var(--color-cyber-pink);
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.neon-text-blue {
+  color: var(--color-cyber-blue);
+  text-shadow: 0 0 5px var(--color-cyber-blue);
+}
+
+.neon-text-pink {
+  color: var(--color-cyber-pink);
+  text-shadow: 0 0 5px var(--color-cyber-pink);
+}
+
+/* Custom scrollbar for cyberpunk feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-blue);
+}
